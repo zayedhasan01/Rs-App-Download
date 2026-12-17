@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0e">
+<title>RS LIVE GO | Official</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#080a0e;
+--panel:#111720;
+--orange:#ff7417;
+--gold:#ff9d43;
+--white:#fff;
+--muted:#9ba3b1;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--white);
+font-family:'Outfit',sans-serif;
+overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1080px,92%);margin:auto}
+
+/* HEADER */
+header{
+height:68px;
+position:sticky;
+top:0;
+z-index:50;
+background:#090b10ed;
+border-bottom:1px solid #ffffff12;
+backdrop-filter:blur(15px);
+}
+.nav{
+height:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.brand{
+display:flex;
+align-items:center;
+gap:9px;
+font-size:20px;
+font-weight:900;
+}
+.brand img{
+width:42px;
+height:42px;
+object-fit:contain;
+}
+.brand span{color:var(--orange)}
+.version{
+font-size:11px;
+font-weight:700;
+color:#ffae70;
+background:#ff74171c;
+border:1px solid #ff741744;
+padding:7px 12px;
+border-radius:30px;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:48px 0 34px;
+}
+.tag{
+display:inline-flex;
+align-items:center;
+gap:7px;
+padding:7px 13px;
+border:1px solid #ff741744;
+background:#ff741714;
+color:#ffae70;
+border-radius:30px;
+font-size:10px;
+font-weight:800;
+letter-spacing:1px;
+}
+.tag i{
+width:7px;height:7px;
+background:var(--orange);
+border-radius:50%;
+box-shadow:0 0 10px var(--orange);
+}
+h1{
+font-size:clamp(39px,7vw,70px);
+font-weight:900;
+line-height:1.03;
+letter-spacing:-2px;
+margin:17px 0 12px;
+}
+h1 span{
+background:linear-gradient(100deg,#ff6811,#ffbd75);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+.hero-desc{
+max-width:550px;
+margin:auto;
+font-size:14px;
+line-height:1.7;
+color:var(--muted);
+}
+
+/* BUTTONS */
+.actions{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:11px;
+flex-wrap:wrap;
+margin-top:23px;
+}
+.download{
+display:flex;
+align-items:center;
+gap:12px;
+min-width:245px;
+padding:12px 17px;
+border-radius:14px;
+background:linear-gradient(115deg,#f35c0b,#ff9c36);
+box-shadow:0 8px 25px #ff741744;
+transition:.25s;
+position:relative;
+overflow:hidden;
+}
+.download:hover{
+transform:translateY(-3px);
+box-shadow:0 13px 30px #ff741766;
+}
+.down-icon{
+width:39px;
+height:39px;
+display:grid;
+place-items:center;
+background:#ffffff25;
+border:1px solid #ffffff45;
+border-radius:11px;
+font-size:22px;
+}
+.down-text{text-align:left}
+.down-text small{
+display:block;
+font-size:9px;
+letter-spacing:1px;
+opacity:.9;
+}
+.down-text strong{
+font-size:16px;
+font-weight:900;
+}
+.arrow{
+margin-left:auto;
+font-size:23px;
+}
+.telegram{
+display:flex;
+align-items:center;
+gap:9px;
+padding:15px 19px;
+border:1px solid #ffffff24;
+border-radius:14px;
+background:#ffffff08;
+font-weight:700;
+font-size:13px;
+transition:.25s;
+}
+.telegram:hover{
+border-color:#229ed9;
+background:#229ed91b;
+transform:translateY(-2px);
+}
+.telegram img{
+width:22px;
+height:22px;
+}
+
+/* STATS */
+.stats{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:9px;
+margin-top:20px;
+}
+.stat{
+padding:9px 14px;
+border:1px solid #ffffff13;
+background:#ffffff07;
+border-radius:10px;
+font-size:11px;
+color:#abb3c0;
+}
+.stat b{
+font-size:15px;
+color:white;
+margin-right:4px;
+}
+
+/* SECTION */
+.section{padding:27px 0}
+.heading{
+text-align:center;
+margin-bottom:20px;
+}
+.heading h2{
+font-size:clamp(23px,4vw,33px);
+font-weight:900;
+letter-spacing:-.6px;
+}
+.heading h2 span{color:var(--orange)}
+.heading p{
+font-size:12px;
+color:var(--muted);
+margin-top:5px;
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+.shot{
+padding:7px;
+background:linear-gradient(145deg,#171e29,#0d1118);
+border:1px solid #ffffff13;
+border-radius:14px;
+transition:.25s;
+}
+.shot:hover{
+transform:translateY(-4px);
+border-color:#ff741766;
+}
+.shot img{
+width:100%;
+height:290px;
+display:block;
+object-fit:cover;
+object-position:top;
+border-radius:9px;
+cursor:zoom-in;
+}
+.shot p{
+font-size:11px;
+font-weight:700;
+color:#c6ccd5;
+padding:9px 3px 3px;
+}
+
+/* FEATURES */
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:11px;
+}
+.feature{
+padding:17px;
+background:linear-gradient(145deg,#151c26,#0e1219);
+border:1px solid #ffffff12;
+border-radius:14px;
+transition:.25s;
+}
+.feature:hover{
+border-color:#ff741766;
+transform:translateY(-3px);
+}
+.feature-icon{
+width:39px;
+height:39px;
+display:grid;
+place-items:center;
+font-size:20px;
+background:#ff74171c;
+border-radius:11px;
+margin-bottom:10px;
+}
+.feature h3{
+font-size:14px;
+margin-bottom:5px;
+}
+.feature p{
+font-size:11px;
+line-height:1.6;
+color:var(--muted);
+}
+
+/* INSTALL */
+.install{
+padding:24px;
+background:linear-gradient(110deg,#24160d,#111720 70%);
+border:1px solid #ff741744;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.install h2{
+font-size:23px;
+font-weight:900;
+}
+.install h2 span{color:var(--orange)}
+.install p{
+font-size:12px;
+color:var(--muted);
+margin-top:5px;
+}
+.install .download{min-width:220px}
+.steps{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-top:12px;
+}
+.step{
+padding:12px;
+background:#ffffff07;
+border:1px solid #ffffff12;
+border-radius:11px;
+}
+.step b{
+color:var(--orange);
+font-size:10px;
+}
+.step p{
+font-size:11px;
+color:#aeb6c3;
+margin-top:5px;
+line-height:1.5;
+}
+
+/* FOOTER */
+footer{
+border-top:1px solid #ffffff12;
+margin-top:25px;
+padding:20px 0;
+text-align:center;
+}
+footer p{
+font-size:11px;
+line-height:1.8;
+color:#7e8795;
+}
+footer strong{color:var(--orange)}
+.footer-link{
+color:#ff9a50;
+font-weight:700;
+}
+
+/* IMAGE VIEWER */
+.viewer{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:#000e;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+.viewer.show{display:flex}
+.viewer img{
+max-width:96%;
+max-height:90vh;
+object-fit:contain;
+border-radius:10px;
+}
+.close{
+position:absolute;
+right:20px;
+top:12px;
+background:none;
+border:0;
+color:white;
+font-size:36px;
+cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:760px){
+.gallery{grid-template-columns:repeat(2,1fr)}
+.shot img{height:280px}
+.features{grid-template-columns:repeat(2,1fr)}
+.install{display:block}
+.install .download{margin-top:16px}
+}
+@media(max-width:480px){
+header{height:62px}
+.brand{font-size:18px}
+.brand img{width:38px;height:38px}
+.hero{padding:37px 0 25px}
+h1{font-size:43px}
+.hero-desc{font-size:12px}
+.actions{gap:9px}
+.download{width:100%;min-width:0}
+.telegram{width:100%;justify-content:center}
+.stats{gap:6px;margin-top:15px}
+.stat{padding:8px 10px;font-size:10px}
+.stat b{font-size:13px}
+.section{padding:20px 0}
+.heading{margin-bottom:14px}
+.gallery{gap:8px}
+.shot{padding:5px;border-radius:11px}
+.shot img{height:235px;border-radius:7px}
+.shot p{font-size:10px;padding:7px 2px 2px}
+.features{gap:8px}
+.feature{padding:13px}
+.feature h3{font-size:13px}
+.feature p{font-size:10px}
+.install{padding:18px}
+.install h2{font-size:21px}
+.steps{grid-template-columns:1fr;gap:7px}
+.step{padding:10px}
+footer{margin-top:18px;padding:16px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a href="#" class="brand">
+<img src="https://i.postimg.cc/hvk9Sqqf/rsgo.png" alt="RS LIVE GO">
+RS LIVE <span>GO</span>
+</a>
+<div class="version">OFFICIAL APP · V1.1</div>
+</div>
+</header>
+
+<main>
+
+<section class="hero container">
+<div class="tag"><i></i> YOUR ENTERTAINMENT DESTINATION</div>
+
+<h1>WATCH MORE.<br><span>ENJOY MORE.</span></h1>
+
+<p class="hero-desc">
+Experience live TV, sports, cricket, football and entertainment with RS LIVE GO. Your entertainment, all in one place.
+</p>
+
+<div class="actions">
+<a class="download" href="https://drive.usercontent.google.com/download?id=1ApwesK_YReod_IjyPdOxbzfCpgh00FAm&export=download&authuser=0">
+<span class="down-icon">↓</span>
+<span class="down-text">
+<small>AVAILABLE FOR ANDROID</small>
+<strong>DOWNLOAD APP</strong>
+</span>
+<span class="arrow">›</span>
+</a>
+
+<a class="telegram" href="https://t.me/RsLiveGo" target="_blank" rel="noopener noreferrer">
+<img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/telegram.svg" alt="Telegram" style="filter:invert(51%) sepia(79%) saturate(1050%) hue-rotate(164deg) brightness(100%)">
+Join Telegram
+</a>
+</div>
+
+<div class="stats">
+<div class="stat"><b>1500+</b> Channels</div>
+<div class="stat"><b>V1.1</b> Version</div>
+<div class="stat"><b>Android</b> Supported</div>
+</div>
+</section>
+
+<section class="section container">
+<div class="heading">
+<h2>APP <span>SHOWCASE</span></h2>
+<p>Explore the RS LIVE GO experience.</p>
+</div>
+
+<div class="gallery">
+<div class="shot">
+<img src="https://i.postimg.cc/3rVhVWs1/Screenshot-20261214-214405.jpg" alt="App Interface">
+<p>App Interface</p>
+</div>
+<div class="shot">
+<img src="https://i.postimg.cc/zfzYKhhq/Screenshot-20261214-214409.jpg" alt="Live Channels">
+<p>Live Channels</p>
+</div>
+<div class="shot">
+<img src="https://i.postimg.cc/mDhx6G8B/Screenshot-20261214-214411.jpg" alt="Sports">
+<p>Sports Experience</p>
+</div>
+<div class="shot">
+<img src="https://i.postimg.cc/rF5p9SDj/Screenshot-20261214-214418.jpg" alt="Entertainment">
+<p>Entertainment</p>
+</div>
+</div>
+</section>
+
+<section class="section container">
+<div class="heading">
+<h2>WHY CHOOSE <span>RS LIVE GO?</span></h2>
+<p>Everything you need for your entertainment.</p>
+</div>
+
+<div class="features">
+<div class="feature">
+<div class="feature-icon">📺</div>
+<h3>Live TV</h3>
+<p>Enjoy a wide collection of live television channels.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🏏</div>
+<h3>Live Sports</h3>
+<p>Follow cricket, football and sporting events.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">⚡</div>
+<h3>Easy Experience</h3>
+<p>A simple and convenient interface.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">📱</div>
+<h3>Mobile Friendly</h3>
+<p>Designed for supported Android devices.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🎬</div>
+<h3>Entertainment</h3>
+<p>Explore entertainment from one platform.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🔔</div>
+<h3>Stay Connected</h3>
+<p>Join Telegram for news and updates.</p>
+</div>
+</div>
+</section>
+
+<section class="section container">
+<div class="install">
+<div>
+<h2>GET STARTED WITH <span>RS LIVE GO</span></h2>
+<p>Download the app and enjoy your entertainment.</p>
+</div>
+
+<a class="download" href="https://drive.usercontent.google.com/download?id=1ApwesK_YReod_IjyPdOxbzfCpgh00FAm&export=download&authuser=0">
+<span class="down-icon">↓</span>
+<span class="down-text">
+<small>RS LIVE GO · V1.1</small>
+<strong>DOWNLOAD NOW</strong>
+</span>
+<span class="arrow">›</span>
+</a>
+</div>
+
+<div class="steps">
+<div class="step">
+<b>STEP 01</b>
+<p>Tap the Download App button.</p>
+</div>
+<div class="step">
+<b>STEP 02</b>
+<p>Open the downloaded APK file.</p>
+</div>
+<div class="step">
+<b>STEP 03</b>
+<p>Allow installation if prompted and install.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<p><strong>RS LIVE GO</strong> · LIVE TV & ENTERTAINMENT</p>
+<p>For updates and support:
+<a class="footer-link" href="https://t.me/RsLiveGo" target="_blank" rel="noopener noreferrer">Join Telegram</a>
+</p>
+<p>© 2026 RS LIVE GO | All Rights Reserved</p>
+</div>
+</footer>
+
+<div class="viewer" id="viewer" onclick="closeViewer()">
+<button class="close" aria-label="Close" onclick="closeViewer()">×</button>
+<img id="viewerImg" alt="Screenshot preview">
+</div>
+
+<script>
+document.querySelectorAll('.shot img').forEach(img=>{
+img.addEventListener('click',()=>{
+document.getElementById('viewerImg').src=img.src;
+document.getElementById('viewer').classList.add('show');
+});
+});
+
+function closeViewer(){
+document.getElementById('viewer').classList.remove('show');
+}
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape') closeViewer();
+});
+</script>
+
+</body>
+</html>
